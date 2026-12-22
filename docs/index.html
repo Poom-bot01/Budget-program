@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weekly Budget</title>
+<meta name="description" content="See what is left to spend this week.">
+<meta name="theme-color" content="#edf0f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10172a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Budget">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="week-nav">
+    <button type="button" id="previous" class="arrow" aria-label="Previous week">‹</button>
+    <div>
+      <h1 id="week-name"></h1>
+      <p id="week-dates"></p>
+    </div>
+    <button type="button" id="next" class="arrow" aria-label="Next week">›</button>
+  </header>
+
+  <section class="total" aria-live="polite">
+    <p id="remaining"></p>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <div class="total-row">
+      <p id="summary"></p>
+      <button type="button" id="edit-budget"></button>
+    </div>
+  </section>
+
+  <div id="days" class="days" role="group" aria-label="Choose a day"></div>
+
+  <form id="add-form" autocomplete="off" novalidate>
+    <label for="amount" id="amount-label"></label>
+    <div class="fields">
+      <input id="amount" inputmode="decimal" placeholder="Amount" maxlength="14">
+      <input id="note" placeholder="Note, like food" aria-label="Note (optional)" maxlength="60" enterkeyhint="done">
+    </div>
+    <p id="form-error" class="error" role="alert"></p>
+    <button type="submit" class="main-button">Add expense</button>
+  </form>
+
+  <section>
+    <h2 id="list-title"></h2>
+    <div id="list"></div>
+  </section>
+
+  <section id="past-section" hidden>
+    <h2>Past weeks</h2>
+    <div id="past"></div>
+  </section>
+
+  <section class="tools">
+    <h2>Your data</h2>
+    <p>Your spending is saved only on this device. Save a backup now and then, because clearing the browser's data erases it.</p>
+    <div class="tool-buttons">
+      <button type="button" id="backup">Save backup</button>
+      <button type="button" id="restore">Restore backup</button>
+      <button type="button" id="install" hidden>Install app</button>
+    </div>
+    <input type="file" id="restore-file" accept=".json,application/json" hidden>
+  </section>
+</main>
+
+<div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="undo">Undo</button></div>
+
+<dialog id="budget-dialog" aria-labelledby="budget-title">
+  <form id="budget-form" novalidate>
+    <h2 id="budget-title">Weekly budget</h2>
+    <label for="budget-input" id="budget-help"></label>
+    <input id="budget-input" inputmode="decimal" placeholder="Amount in baht" maxlength="14" autocomplete="off">
+    <p id="budget-error" class="error" role="alert"></p>
+    <div class="dialog-buttons">
+      <button type="button" id="budget-cancel">Cancel</button>
+      <button type="submit" class="main-button">Save budget</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="restore-dialog" aria-labelledby="restore-title">
+  <h2 id="restore-title">Restore this backup?</h2>
+  <p id="restore-help"></p>
+  <div class="dialog-buttons">
+    <button type="button" id="restore-cancel">Cancel</button>
+    <button type="button" id="restore-confirm" class="main-button">Restore backup</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
