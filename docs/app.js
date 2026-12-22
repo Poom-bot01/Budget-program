@@ -295,6 +295,10 @@ $("budget-form").addEventListener("submit", (event) => {
 $("backup").addEventListener("click", async () => {
   const name = `budget-backup-${today()}.json`;
   const text = JSON.stringify({ budgets: data.budgets, expenses: data.expenses }, null, 2);
+  if (window.AndroidApp) {   // inside the Android app, which has its own save screen
+    window.AndroidApp.saveBackup(name, text);
+    return;
+  }
   const file = new File([text], name, { type: "application/json" });
   // phones: open the share menu, so the file can go to Files, Drive or a chat
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
